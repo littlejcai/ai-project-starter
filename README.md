@@ -1,6 +1,6 @@
 # AI Project Starter
 
-面向 Codex 的项目模板，内置 Spec Kit。设计使用第一性原理，审查主动寻找能够推翻设计或验收结论的反例。
+面向 Codex 的项目启动模板，内置 Spec Kit。通过两次确认，把用户需求推进到可验收的首版 MVP。
 
 ## 创建新项目
 
@@ -16,7 +16,7 @@ project_dir=../my-project
       --exclude='.specify/feature.json' \
       --exclude='.specify/extensions/*/local-config.yml' \
       --exclude='.specify/workflows/runs' \
-      -cf - .gitignore AGENTS.md README.md .agents/skills .specify |
+      -cf - .gitignore AGENTS.md README.md docs/design-references.md .agents/skills .specify |
     tar -xf - -C "$project_dir"
   git init "$project_dir"
 )
@@ -24,9 +24,17 @@ project_dir=../my-project
 
 复制中断时，目标目录可能留有已复制的文件。检查报错后可换一个新目录重试。
 
-在 Codex 中打开新项目目录，在 [AGENTS.md](AGENTS.md) 补充实际技术栈和验证命令。项目长期原则写入 [Spec Kit 章程](.specify/memory/constitution.md)。
+在 Codex 中打开新项目目录，说明目标用户、他们要完成的核心任务和本轮范围，按 [AGENTS.md](AGENTS.md) 启动。
 
-小改动可直接实现、验证和审查。需要规格时，在 Codex 中用 `$speckit-specify` 描述用户目标，用 `$speckit-plan` 形成方案。审查关键设计后，再用 `$speckit-tasks` 和 `$speckit-implement` 推进。交付前根据实际改动和验收条件做对抗性审查。
+## 文件分工
+
+| 入口 | 内容 |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | AI 协作流程、两次确认、审查和交付规则。方案定稿后补充实际技术栈和验证命令。 |
+| `DESIGN.md` | 有界面的项目在第一次确认后创建。记录项目自己的视觉和组件规则。 |
+| `specs/<功能>/` | 由 Spec Kit 生成。规格记录业务行为和验收条件，方案记录实现取舍，任务清单记录进度。 |
+| [项目章程](.specify/memory/constitution.md) | Spec Kit 读取的长期工程原则。 |
+| [设计参考](docs/design-references.md) · `.agents/skills/` · `.specify/` | 按需查阅的案例和工具，以及项目内的 Skills 和 Spec Kit 配套文件。 |
 
 ## 上游组件
 
